@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import './LoginForm.css';
 
-const LoginForm = () => {
+const LoginForm = ({ onLoginSuccess }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   
@@ -45,6 +45,10 @@ const LoginForm = () => {
         
         setEmail('');
         setPassword('');
+
+        if (onLoginSuccess) {
+          onLoginSuccess();
+        }
       }, 1500);
     }
   };
